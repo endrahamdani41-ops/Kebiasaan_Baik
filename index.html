@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jurnal 7 Kebiasaan SMPN 110</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0ea5e9', // Sky 500
+              secondary: '#8b5cf6', // Violet 500
+              accent: '#f43f5e', // Rose 500
+              darkbg: '#020617', // Slate 950 (More deep)
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            keyframes: {
+              wave: {
+                '0%': { transform: 'rotate(0.0deg)' },
+                '10%': { transform: 'rotate(14.0deg)' },
+                '20%': { transform: 'rotate(-8.0deg)' },
+                '30%': { transform: 'rotate(14.0deg)' },
+                '40%': { transform: 'rotate(-4.0deg)' },
+                '50%': { transform: 'rotate(10.0deg)' },
+                '60%': { transform: 'rotate(0.0deg)' },
+                '100%': { transform: 'rotate(0.0deg)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              wiggle: {
+                '0%, 100%': { transform: 'rotate(-10deg)' },
+                '50%': { transform: 'rotate(10deg)' },
+              },
+              pulseSlow: {
+                '0%, 100%': { opacity: '1' },
+                '50%': { opacity: '0.4' },
+              }
+            },
+            animation: {
+              wave: 'wave 2.5s infinite',
+              'fade-in': 'fadeIn 0.5s ease-out',
+              'fade-in-up': 'fadeInUp 0.5s ease-out',
+              'wiggle': 'wiggle 1s ease-in-out infinite',
+              'pulse-slow': 'pulseSlow 3s ease-in-out infinite',
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      
+      /* BATIK BACKGROUND - Elegant Motif */
+      .bg-canva {
+        background-color: #cbd5e1; /* Slate 300 - Agak Gelap/Greyish */
+        /* Batik Kawung/Cloud Pattern - Mix with Slate 300/400 gradient for "Agak Gelap" effect */
+        background-image: 
+          linear-gradient(to bottom, rgba(226, 232, 240, 0.85), rgba(148, 163, 184, 0.9)),
+          url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23334155' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        background-attachment: fixed;
+      }
+
+      /* Dark Mode: BATIK LUXURY (Emas/Indigo Gelap) */
+      .dark .bg-canva {
+        background-color: #020617; /* Slate 950 */
+        /* Batik Pattern with Radial Vignette for Depth */
+        background-image: 
+          radial-gradient(circle at center, rgba(15, 23, 42, 0.85), rgba(2, 6, 23, 1)),
+          url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a78bfa' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        background-attachment: fixed;
+      }
+
+      @media print {
+        @page { size: landscape; margin: 1cm; }
+        .no-print { display: none !important; }
+        .print-only { display: block !important; }
+        body { background-color: white !important; color: black !important; -webkit-print-color-adjust: exact; background-image: none !important; }
+        /* Reset shadows and backgrounds for print */
+        * { box-shadow: none !important; text-shadow: none !important; }
+        /* Ensure table fits */
+        .overflow-x-auto { overflow: visible !important; display: block !important; }
+        table { width: 100% !important; border-collapse: collapse !important; font-size: 10pt; }
+        th, td { border: 1px solid #9ca3af !important; padding: 6px !important; color: black !important; break-inside: avoid; }
+        thead { display: table-header-group; }
+        tr { page-break-inside: avoid; }
+        th { background-color: #f3f4f6 !important; font-weight: bold; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "react/": "https://esm.sh/react@^19.2.1/",
+    "react": "https://esm.sh/react@^19.2.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.1/"
+  }
+}
+</script>
+</head>
+  <body class="bg-canva min-h-screen text-gray-800 dark:text-gray-200 transition-colors duration-300 selection:bg-primary selection:text-white">
+    <div id="root"></div>
+  </body>
+</html>
